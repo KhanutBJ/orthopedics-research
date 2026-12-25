@@ -1,0 +1,10 @@
+{
+  "aggregate_rows_equal_raw": 1124,
+  "ranking_patients_rechecked": 93,
+  "sensitivity_designs_rechecked": 281,
+  "pairwise_comparisons_rechecked": 192,
+  "changed_winners": 10,
+  "sensitive_designs": 139,
+  "pairwise_reversals": 83,
+  "designs_not_passing_later_cuda_residual_gate": 123
+}

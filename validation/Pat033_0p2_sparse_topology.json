@@ -1,0 +1,12 @@
+{
+  "patient": "Pat033",
+  "mesh_mm": 0.2,
+  "active_intact_elements": 17186275,
+  "active_integer_grid_nodes": 17543049,
+  "modeled_full_displacement_equations": 52629147,
+  "structural_entries_before_dirichlet_reduction_and_zero_pruning": 4205075805,
+  "fp64_csr_gib_with_int32_indices_illustrative": 47.19144315645099,
+  "fp64_csr_gib_with_int64_indices": 63.05263011157513,
+  "int32_nnz_limit": 2147483647,
+  "scope": "Exact structural counts from intact voxel topology. Bytes exclude AMG, vectors and assembly scratch. Dirichlet reduction and zero pruning can change the assembled counts."
+}

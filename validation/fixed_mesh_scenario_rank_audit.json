@@ -1,0 +1,93 @@
+{
+  "mesh_mm": 0.4,
+  "patients": 93,
+  "interpretation": "Minimum simulated shielding, with exact ties retained. Scenario comparisons use the same mesh and candidate designs. This does not test finer-mesh convergence or clinical validity.",
+  "scenario_comparisons": [
+    {
+      "scenario_a": [
+        "axial_1800N",
+        "compliant"
+      ],
+      "scenario_b": [
+        "axial_1800N",
+        "stiff"
+      ],
+      "patients_with_different_minimum_shielding_design": 0,
+      "strict_pairwise_reversals": 0,
+      "total_candidate_pairs": 285
+    },
+    {
+      "scenario_a": [
+        "axial_1800N",
+        "compliant"
+      ],
+      "scenario_b": [
+        "oblique_1800N",
+        "compliant"
+      ],
+      "patients_with_different_minimum_shielding_design": 0,
+      "strict_pairwise_reversals": 0,
+      "total_candidate_pairs": 285
+    },
+    {
+      "scenario_a": [
+        "axial_1800N",
+        "compliant"
+      ],
+      "scenario_b": [
+        "oblique_1800N",
+        "stiff"
+      ],
+      "patients_with_different_minimum_shielding_design": 0,
+      "strict_pairwise_reversals": 0,
+      "total_candidate_pairs": 285
+    },
+    {
+      "scenario_a": [
+        "axial_1800N",
+        "stiff"
+      ],
+      "scenario_b": [
+        "oblique_1800N",
+        "compliant"
+      ],
+      "patients_with_different_minimum_shielding_design": 0,
+      "strict_pairwise_reversals": 0,
+      "total_candidate_pairs": 285
+    },
+    {
+      "scenario_a": [
+        "axial_1800N",
+        "stiff"
+      ],
+      "scenario_b": [
+        "oblique_1800N",
+        "stiff"
+      ],
+      "patients_with_different_minimum_shielding_design": 0,
+      "strict_pairwise_reversals": 0,
+      "total_candidate_pairs": 285
+    },
+    {
+      "scenario_a": [
+        "oblique_1800N",
+        "compliant"
+      ],
+      "scenario_b": [
+        "oblique_1800N",
+        "stiff"
+      ],
+      "patients_with_different_minimum_shielding_design": 0,
+      "strict_pairwise_reversals": 0,
+      "total_candidate_pairs": 285
+    }
+  ],
+  "constant_columns_exclude_as_prediction_targets": {
+    "connected_fraction": [
+      1.0
+    ],
+    "area_fraction_motion_over_150": [
+      0.0
+    ]
+  }
+}

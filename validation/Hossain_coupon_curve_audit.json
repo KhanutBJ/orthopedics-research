@@ -1,0 +1,14 @@
+{
+  "source": "https://data.mendeley.com/datasets/sx426rr8k4/1",
+  "archive_sha256": "bd61e2adedb4b66712a8b32b86a09dabca1cc54b22c25915cda4cd1c69798d9b",
+  "curves": 150,
+  "variant_orientation_groups": 30,
+  "replicates_per_group": 5,
+  "total_samples": 215674,
+  "min_samples_per_curve": 810,
+  "max_samples_per_curve": 2770,
+  "curves_with_backward_timestamp_steps": 1,
+  "backward_timestamp_steps": 1,
+  "missing_or_nonfinite_values_by_channel": {},
+  "scope": "Measured-data integrity check. No finite-element predictions were compared with the curves."
+}

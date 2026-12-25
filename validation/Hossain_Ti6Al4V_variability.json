@@ -1,0 +1,43 @@
+{
+  "source": "https://data.mendeley.com/datasets/sx426rr8k4/1",
+  "workbook_sha256": "b0e3b1b62868d801d0445cd9b56c89d0fb34790e2cd9dc62c92119f81c5b8923",
+  "specimens": 150,
+  "groups": 30,
+  "replicates_per_group": 5,
+  "group_statistics": "sample standard deviation and coefficient of variation; source orientation and variant codes preserved",
+  "metrics": {
+    "elastic_modulus": {
+      "within_group_cv_pct_min_median_max": [
+        0.5112945483714951,
+        1.5098647674626395,
+        11.35833747245538
+      ],
+      "group_mean_MPa_min_max": [
+        272.8277342666114,
+        804.4789530313263
+      ]
+    },
+    "offset_yield_stress": {
+      "within_group_cv_pct_min_median_max": [
+        0.7982944382279543,
+        2.3901957702806156,
+        6.115023841437325
+      ],
+      "group_mean_MPa_min_max": [
+        6.414351001507536,
+        13.22431668336108
+      ]
+    },
+    "reported_uts": {
+      "within_group_cv_pct_min_median_max": [
+        0.8176768659961254,
+        2.1360954045834184,
+        5.54236062302021
+      ],
+      "group_mean_MPa_min_max": [
+        6.503426850049358,
+        13.35120028523408
+      ]
+    }
+  }
+}

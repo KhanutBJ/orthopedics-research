@@ -1,0 +1,47 @@
+{
+  "scope": "geometry preflight only",
+  "patient": "Pat033",
+  "mesh_mm": 0.2,
+  "source_input_sha256": "dea0f4eff3bfdb6f144ffa167d5f5ac2a44e131e5858bcb34e0c85be4091f50e",
+  "geometry_csv_sha256": "14b2e0b28c5b37f52ff4a86827b37b231d4b2783ea07d4838954207656b27aa4",
+  "geometry_rows": [
+    {
+      "patient_id": "Pat033",
+      "split": "train",
+      "design_id": "solid",
+      "geometry_sha256": "67c2b3a230195253c2653147f5b92c550ef8a2e642fa432cacae46bcf7429443",
+      "mesh_mm": "0.2",
+      "intact_elements": "17186275",
+      "bone_elements": "9611153",
+      "stem_elements": "4707840",
+      "contact_area_mm2": "6657.840000000001",
+      "comparison_elements": "4841026"
+    },
+    {
+      "patient_id": "Pat033",
+      "split": "train",
+      "design_id": "gyroid_graded",
+      "geometry_sha256": "a24c79f0b1b3607753826a0e8362f6cd9492681dd0c09f602a7c42ceb41e413d",
+      "mesh_mm": "0.2",
+      "intact_elements": "17186275",
+      "bone_elements": "9611153",
+      "stem_elements": "4103112",
+      "contact_area_mm2": "4694.960000000001",
+      "comparison_elements": "4841026"
+    },
+    {
+      "patient_id": "Pat033",
+      "split": "train",
+      "design_id": "diamond_graded",
+      "geometry_sha256": "f4257ecd2c4607c12e105e00ea15f605cc849c5f8d0459458c3895314f601e5f",
+      "mesh_mm": "0.2",
+      "intact_elements": "17186275",
+      "bone_elements": "9611153",
+      "stem_elements": "4104824",
+      "contact_area_mm2": "4730.160000000001",
+      "comparison_elements": "4841026"
+    }
+  ],
+  "frozen_geometry_and_volume_verified": true,
+  "finite_element_solution_verified": false
+}
