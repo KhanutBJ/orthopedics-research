@@ -1,0 +1,41 @@
+{
+  "reference_packet_sha256": "1ae32a5c656d0a9288bf9a219b41f4f6edd38c393f2ef56f783ce52b89fb2a80",
+  "reference_passed": true,
+  "patient": "Pat062",
+  "designs": {
+    "diamond_graded": {
+      "original_max_elastic_residual": 2.056091368218594e-09,
+      "cuda_max_elastic_residual": 9.293015236016641e-10,
+      "max_metric_delta": {
+        "shielding_pct": 9.014843982413367e-08,
+        "stem_vm_element_peak_p99_MPa": 1.6435373595413694e-07,
+        "interface_tangential_p95_um": 2.6236396166723353e-08,
+        "fatigue_goodman_p99_30": 5.589482210410779e-10
+      },
+      "same_geometry_split_scenarios": true
+    },
+    "gyroid_graded": {
+      "original_max_elastic_residual": 2.038499208887043e-09,
+      "cuda_max_elastic_residual": 1.4036384830634059e-09,
+      "max_metric_delta": {
+        "shielding_pct": 9.420600832754644e-08,
+        "stem_vm_element_peak_p99_MPa": 1.3843532542523462e-07,
+        "interface_tangential_p95_um": 2.3850432739891403e-08,
+        "fatigue_goodman_p99_30": 4.708026191124759e-10
+      },
+      "same_geometry_split_scenarios": true
+    },
+    "solid": {
+      "original_max_elastic_residual": 1.6816849265250421e-09,
+      "cuda_max_elastic_residual": 9.49601497373202e-10,
+      "max_metric_delta": {
+        "shielding_pct": 4.676329012909264e-08,
+        "stem_vm_element_peak_p99_MPa": 7.766671217268595e-08,
+        "interface_tangential_p95_um": 1.605848609642635e-08,
+        "fatigue_goodman_p99_30": 2.6413560227922517e-10
+      },
+      "same_geometry_split_scenarios": true
+    }
+  },
+  "strict_residual_threshold": 1.5e-09
+}

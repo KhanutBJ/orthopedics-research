@@ -1,0 +1,42 @@
+{
+  "source": "https://www.sciencedirect.com/science/article/pii/S0924013626003122",
+  "scope": "Measured processing sensitivity versus the invariance of a nominal geometry model with fixed material and boundary conditions. No coupon FE result.",
+  "limitation": "The frozen linear elastic stem model has no yield endpoint. This check does not predict yield or isolate porosity as the cause.",
+  "what_is_missing": "Analysis-ready CAD or mesh, mapped compression traces and elastic fit windows are required for an FE-to-measurement stiffness comparison.",
+  "results": [
+    {
+      "architecture": "OOCS",
+      "field_T": [
+        0,
+        0.42
+      ],
+      "compressive_yield_MPa": [
+        60.6,
+        120.7
+      ],
+      "relative_yield_change_pct": 99.17491749174918,
+      "reported_porosity_pct": [
+        0.79,
+        0.55
+      ],
+      "nominal_geometry_only_between_condition_change_pct": 0.0
+    },
+    {
+      "architecture": "HRS",
+      "field_T": [
+        0,
+        0.42
+      ],
+      "compressive_yield_MPa": [
+        67.8,
+        128.3
+      ],
+      "relative_yield_change_pct": 89.23303834808263,
+      "reported_porosity_pct": [
+        4.93,
+        0.29
+      ],
+      "nominal_geometry_only_between_condition_change_pct": 0.0
+    }
+  ]
+}

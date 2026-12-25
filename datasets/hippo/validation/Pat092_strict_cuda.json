@@ -1,0 +1,35 @@
+{
+  "patient": "Pat092",
+  "device": "Tesla T4",
+  "threshold": 1.5e-09,
+  "rows": [
+    {
+      "design": "solid",
+      "verified_packet_sha256": "535a68e7d45f026c6e887058b213e9636a036c8442021736dd1223aecd56d5be",
+      "strict_csv_sha256": "8d89bdc9c79dd7549229db45aa4863e598b78a6a4202cac7b15574c569a8120f",
+      "original_csv_sha256": "92e8842f63a353ef443816eef4d8cacc6d1dce55e3c44833d85c28ac2e948427",
+      "max_new_elastic_residual": 9.116202476866667e-10,
+      "max_new_intact_residual": 6.801400756131137e-10,
+      "max_absolute_metric_delta": {
+        "shielding_pct": 1.627223866762506e-08,
+        "stem_vm_element_peak_p99_MPa": 2.177307578676846e-08,
+        "interface_tangential_p95_um": 6.632262739003636e-09,
+        "fatigue_goodman_p99_30": 7.404776791730683e-11
+      }
+    },
+    {
+      "design": "diamond_graded",
+      "verified_packet_sha256": "c71e11ca2d5556444069f91b059761b683257e12df404a273860b4a625fc4f0f",
+      "strict_csv_sha256": "a55eec88333e27a030dfbfaf334dcd6d51fee7f149df11e3424f8a1406b9457f",
+      "original_csv_sha256": "1d2431a4abb24e0d5b037a35d1cb52c9c34227bef1bf46d87474e57550a2d1bc",
+      "max_new_elastic_residual": 9.548326480607407e-10,
+      "max_new_intact_residual": 6.801400756131137e-10,
+      "max_absolute_metric_delta": {
+        "shielding_pct": 2.072010829579085e-08,
+        "stem_vm_element_peak_p99_MPa": 2.004723853588075e-08,
+        "interface_tangential_p95_um": 7.315332339885572e-09,
+        "fatigue_goodman_p99_30": 6.817835185302101e-11
+      }
+    }
+  ]
+}

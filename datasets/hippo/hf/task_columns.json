@@ -1,0 +1,20 @@
+{
+  "source_release": "v0.1.0",
+  "group_key": "patient_id",
+  "example_regression_target": "shielding_pct",
+  "example_predictors": ["family", "load", "interface", "stem_voxel_count"],
+  "optional_predictors_if_available_before_solving": ["contact_area_mm2"],
+  "candidate_targets": [
+    "shielding_pct", "distal_pp", "middle_pp", "proximal_pp",
+    "stem_vm_mean_tensor_p95_MPa", "stem_vm_element_peak_p99_MPa",
+    "fatigue_goodman_p99_20", "fatigue_goodman_p99_30", "fatigue_goodman_p99_40",
+    "interface_tangential_p95_um"
+  ],
+  "constant_columns": ["mesh_mm", "simulation_scope", "connected_fraction", "area_fraction_motion_over_150"],
+  "identifiers_and_split": ["patient_id", "design_id", "split", "geometry_sha256"],
+  "quality_only": [
+    "elastic_residual", "force_balance_N", "intact_elastic_residual",
+    "intact_force_balance_N", "intact_work_error_Nmm", "sensitive_endpoints_2_to_0p4mm",
+    "patient_shielding_winner_changed_2_to_0p4mm"
+  ]
+}

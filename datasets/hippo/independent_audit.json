@@ -1,0 +1,133 @@
+{
+  "frozen_plan_sha256": "2cf863ff9d3fbfddaab5e1c4ca975b4cbb8ff1c6252f1fc1a094d21afe3a55b3",
+  "checkpoint_sha256": "843b33e71195e71ff8bb53f46a5906a0dedbe969c9b6b491811add05200e1a58",
+  "release_sha256": "5913029f611c6cb5cd2ccebedf31777d55ffe99f3c6fff6520ca07e76c5fc7ba",
+  "targeted_split_membership_sha256": "3de8353b31351db8f87d0460da0c448e38a946b7483ad45def0f65a2590e0288",
+  "designs": 281,
+  "scenario_rows": 1124,
+  "patients_with_0p4mm": 93,
+  "patients_in_full_release": 101,
+  "total_geometry_pairs_in_full_release": 1212,
+  "geometry_pairs_with_0p4mm_summary": 281,
+  "geometry_pairs_without_0p4mm_summary": 931,
+  "dense_0p4mm_fields_available": false,
+  "matched_measured_stem_tests_available": false,
+  "patient_splits_0p4mm": {
+    "train": 65,
+    "validation": 14,
+    "test": 14
+  },
+  "design_families": {
+    "diamond": 93,
+    "gyroid": 93,
+    "solid": 93,
+    "nonperiodic": 1,
+    "radial_channels": 1
+  },
+  "provenance": {
+    "verified_172_checkpoint": 172,
+    "kaggle_cuda": 63,
+    "kaggle": 11,
+    "colab_primary": 35
+  },
+  "mesh_screen": {
+    "sensitive_at_third_grid|False": 100,
+    "third_grid_agrees_with_prior_finer|True": 10,
+    "within_two_grid_screen|True": 171
+  },
+  "max_elastic_residual": 2.056091368218594e-09,
+  "rows_above_cuda_1p5e_minus9": 253,
+  "above_cuda_gate_by_provenance": {
+    "verified_172_checkpoint": 253
+  },
+  "all_1124_pass_original_equilibrium_gate": true,
+  "constant_numeric_columns": [
+    "mesh_mm",
+    "area_fraction_motion_over_150",
+    "connected_fraction"
+  ],
+  "scenario_coverage": {
+    "axial_1800N|compliant": 281,
+    "axial_1800N|stiff": 281,
+    "oblique_1800N|compliant": 281,
+    "oblique_1800N|stiff": 281
+  },
+  "mesh_comparison": [
+    {
+      "coarse_pitch_mm": 2.0,
+      "fine_pitch_mm": 0.4,
+      "complete_patients": 93,
+      "changed_winners": 10,
+      "changed_full_orders": 10,
+      "sensitive_designs": 139,
+      "by_split": {
+        "train": {
+          "unchanged": 58,
+          "changed": 7
+        },
+        "validation": {
+          "unchanged": 12,
+          "changed": 2
+        },
+        "test": {
+          "unchanged": 13,
+          "changed": 1
+        }
+      }
+    },
+    {
+      "coarse_pitch_mm": 0.4,
+      "fine_pitch_mm": 0.2,
+      "complete_patients": 0,
+      "changed_winners": 0,
+      "changed_full_orders": 0,
+      "sensitive_designs": 0,
+      "by_split": {
+        "train": {
+          "unchanged": 0,
+          "changed": 0
+        },
+        "validation": {
+          "unchanged": 0,
+          "changed": 0
+        },
+        "test": {
+          "unchanged": 0,
+          "changed": 0
+        }
+      }
+    }
+  ],
+  "pairwise_rank": {
+    "pairs": 192,
+    "strict_reversals": 83
+  },
+  "domain": {
+    "audited_FE_cases": 93,
+    "anatomical_domain": "proximal_femur_crop",
+    "all_crop_S_samples": [
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170
+    ],
+    "head_to_knee_mm_min_max": [
+      311.8832550971757,
+      425.15379980323587
+    ],
+    "bone_E_MPa": "300 + 16500 * clip((HU-100)/1500, 0, 1)**1.6",
+    "subject_specific_HFValid_density_calibration_applied": false,
+    "finding": "Legacy whole_femur path names describe the full computational crop, not the entire anatomical femur.",
+    "source_documentation": "https://amsacta.unibo.it/id/eprint/8431/26/HFValid_Collaction_README_v3.pdf",
+    "clinical_accuracy_established": false
+  },
+  "measured_files_preserved_byte_for_byte": 20,
+  "training_run": false
+}
