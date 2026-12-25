@@ -1,18 +1,26 @@
-# HIPPO · Hip implant finite element benchmark
+# HIPPO
 
-HIPPO is a research dataset for comparing how simulated femoral stem designs change bone loading, stem stress, and motion at the bone–implant interface. It contains **1,124 tabular simulation results** for **281 stem designs on 93 CT-derived femur cases**. Each row describes one stem design under one prescribed load and interface condition at **0.4 mm** resolution.
+HIPPO is a dataset for developing and evaluating models that propose porous titanium hip stems. It connects stem design choices with simulated bone shielding, stem stress and motion at the bone implant interface.
 
-**[Load the ML dataset](#quickstart) · [Download the frozen CSV release](https://github.com/KhanutBJ/hippo-fe-dataset/releases/tag/v0.1.0) · [Read the data dictionary](docs/data-dictionary.md) · [Check validation progress](validation/README.md)**
+The public release contains **281 designs across 93 femur cases**. Each design has four simulation rows, giving **1,124 rows** in total. The data can help a model learn which design choices are associated with lower shielding and how those choices affect other mechanical measures.
 
-## What it’s for
+## Using HIPPO for generative design
 
-| Research question | How to use HIPPO |
-| --- | --- |
-| How does a design change simulated stress shielding for the same anatomy? | Compare solid, graded gyroid and graded diamond stems within the same case, load and interface. |
-| Can a tabular model estimate a simulation result on a held-out anatomy? | Use the fixed patient splits. Start with inputs known before solving and predict one outcome, such as `shielding_pct`. |
-| How stable are the conclusions? | Use the [mesh and numerical checks](validation/README.md) to flag sensitive comparisons. Report shielding, stress and interface motion separately. |
+A practical starting point is to generate or select candidate design parameters, then use the simulation labels to train a model that scores each candidate. Compare candidates under the same loading and interface conditions. Screen shielding, stress and interface motion together, and verify promising designs with an independent finite element solve.
 
-This repository is the **0.4 mm summary benchmark** from a larger HIPPO research archive. The full archive contains 101 CT-derived proximal femur volumes, aligned masks, candidate geometry and 2.0 mm simulation fields. The files in this repository support tabular prediction and within-case design comparison. Image-to-geometry and geometry-to-field tasks require the corresponding research archive files. Clinical prediction and implant selection require matched clinical or experimental evidence. [Dataset coverage](docs/dataset-card.md#research-archive-and-public-benchmark)
+| Task | Inputs | Training target |
+| --- | --- | --- |
+| Mechanical surrogate | Design family, material voxel count, load and interface | Simulated shielding, stress or motion |
+| Candidate ranking | Designs for the same case and condition | Relative simulated performance |
+| Conditional generation | Geometry and anatomy from the full research archive | Stem geometry and its paired simulation fields |
+
+The public Parquet files contain summary tables. They support the first two tasks directly. Training a model to decode new 3D shapes from CT requires the corresponding CT volumes, geometry masks and simulation fields from the full research archive. The public files contain no clinical outcome labels.
+
+## Dataset access
+
+[Load the Parquet splits](#quickstart) | [Read the dataset card](docs/dataset-card.md) | [Read the data dictionary](docs/data-dictionary.md) | [Review validation evidence](validation/README.md)
+
+The full archive covers 101 CT-derived femur cases. The public 0.4 mm benchmark covers 93 of them. Keep all designs from a patient in the same split when training or evaluating a model.
 
 ## Quickstart
 
@@ -45,6 +53,8 @@ print(hippo["train"].select_columns(inputs + [target])[0])
 
 All designs and scenarios for a case stay in one split. Preserve these groups when tuning or resampling. The four conditions combine axial or oblique **1,800 N** loading with compliant or stiff interfaces. The release includes 93 solid, 93 graded gyroid, 93 graded diamond, and two freeform designs.
 
+[Frozen CSV release](https://github.com/KhanutBJ/hippo-fe-dataset/releases/tag/v0.1.0) | [Generative design guide](docs/ml-guide.md)
+
 ## Repository map
 
 | Path | What to open |
@@ -52,10 +62,10 @@ All designs and scenarios for a case stay in one split. Preserve these groups wh
 | [`hf/`](hf/README.md) | Hugging Face dataset card, split Parquet files, and [column roles for ML](hf/task_columns.json) |
 | [`docs/`](docs/README.md) | Dataset construction, data dictionary, and evaluation guide |
 | [`whole_pore/0.4mm/`](whole_pore/0.4mm) | Frozen per-design CSVs, for example [Pat001 solid](whole_pore/0.4mm/Pat001/solid.csv) |
-| [`design_manifest.csv`](design_manifest.csv) · [`patient_splits_0p4mm.json`](patient_splits_0p4mm.json) | Design keys, source hashes, and patient assignments |
-| [`quality_flags.csv`](quality_flags.csv) · [`independent_audit.json`](independent_audit.json) | Frozen quality flags and independent verification counts |
+| [`design_manifest.csv`](design_manifest.csv) | [`patient_splits_0p4mm.json`](patient_splits_0p4mm.json) | Design keys, source hashes, and patient assignments |
+| [`quality_flags.csv`](quality_flags.csv) | [`independent_audit.json`](independent_audit.json) | Frozen quality flags and independent verification counts |
 | [`validation/`](validation/README.md) | Ongoing strict CUDA reruns, mesh evidence, and external benchmark comparisons |
-| [`scripts/export_hf.py`](scripts/export_hf.py) · [`SHA256SUMS.txt`](SHA256SUMS.txt) | Rebuild the ML view and verify repository files |
+| [`scripts/export_hf.py`](scripts/export_hf.py) | [`SHA256SUMS.txt`](SHA256SUMS.txt) | Rebuild the ML view and verify repository files |
 
 The Parquet files reshape **v0.1.0** and its split metadata. The [strict CUDA follow-up](validation/README.md) publishes reruns separately. This lets experiments cite stable labels while newer verification evidence arrives.
 

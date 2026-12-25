@@ -1,17 +1,29 @@
-# ML evaluation guide
+# Training a model with HIPPO
 
-The public data supports tabular regression and within-anatomy comparison of simulated outcomes. Start with the fixed [train, validation, and test Parquet splits](../hf/README.md), and keep all rows from each patient together during resampling.
+HIPPO pairs stem designs with simulated mechanical outcomes. The public tables are useful for training a scoring model that can help select candidates for further simulation.
 
-1. Select a single variable outcome such as `shielding_pct`. Fit preprocessing and any estimator on the training patients, tune on validation patients, and evaluate once on test patients.
-2. Start with features available at inference time. `family`, `load`, `interface`, and `stem_voxel_count` are a simple baseline feature set when candidate voxel counts are known. Keep identifiers, hashes, residuals, other FE outcomes and quality flags out of features. Mesh flags are useful when auditing errors. [Machine-readable column roles](../hf/task_columns.json)
-3. Compare against a training-set median baseline. Report mean error per patient, error by design family and scenario, and error on mesh-sensitive cases. Calculate rankings within each patient for the same load and interface.
-4. For a surrogate of the frozen 0.4 mm labels, cite v0.1.0 and the Git commit used to obtain the Parquet files. Record any deliberate substitution of stricter rerun labels as a separate dataset version.
+## Start with a mechanical surrogate
 
-The two constant outcome fields, `connected_fraction` and `area_fraction_motion_over_150`, cannot support a meaningful supervised target for this release. The README example loads and inspects data.
+1. Load the fixed patient splits from [the Parquet files](../hf/README.md).
+2. Choose a target such as `shielding_pct`. Start with `family`, `load`, `interface` and `stem_voxel_count` as inputs when those values are available for a new candidate.
+3. Fit preprocessing and the model on training patients. Tune on validation patients and evaluate on test patients.
+4. Compare against a training-set median baseline. Report errors by patient and design family, and check rankings within the same patient and condition.
+
+Keep patient IDs, hashes, solver diagnostics, other outcomes and mesh flags out of the model inputs. The flags can help identify where evaluation errors are concentrated.
+
+## Connect the scorer to a generator
+
+A generator can propose candidate parameters or 3D geometries. A scorer can estimate their mechanical properties and help shortlist candidates under the same load and interface conditions. Check shortlisted designs with an independent finite element solve before making performance claims.
+
+The public tables lack CT volumes and dense geometry or field arrays. A CT conditioned shape decoder needs the corresponding files from the full research archive. The archive contains 2.0 mm simulation fields paired with 0.4 mm design masks. A geometry digest in the public tables identifies a design and cannot reconstruct its shape.
+
+## Evaluate on held out anatomy
+
+Keep all designs and scenarios for a patient together. Test recipe or family generalization with a separately defined holdout. Report shielding, stress and motion separately. The [validation report](../validation/README.md) describes mesh sensitivity and strict CUDA evidence. Physical and clinical validation require matched measurements.
 
 ## Rebuild and verify
 
-Run these commands from the repository root. Use a separate output directory when checking or experimenting with the export.
+Run from the repository root.
 
 ~~~bash
 python -m pip install pyarrow
@@ -19,4 +31,4 @@ python scripts/export_hf.py --output /tmp/hippo-parquet
 shasum -a 256 -c SHA256SUMS.txt
 ~~~
 
-The exporter checks each source CSV digest against the design manifest, requires all four scenarios per design, checks the frozen patient split, and reads each Parquet file back before it publishes the file locally.
+The exporter checks source CSV digests, requires four scenarios per design and verifies patient splits. It reads each Parquet file back before publishing it locally.

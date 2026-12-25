@@ -17,7 +17,7 @@ Each outcome row describes one `(patient_id, design_id, mesh_mm, load, interface
 | `contact_area_mm2`, `stem_voxel_count` | mm², integer | Interface area and material voxel count. Use as predictors only when the same quantity is available before solving for a new design. |
 | `connected_fraction` | fraction | Retained connected fraction. Constant at one. |
 | `elastic_residual`, `intact_elastic_residual` | dimensionless | Implant and intact-bone equilibrium residuals. |
-| `force_balance_N`, `intact_force_balance_N`, `intact_work_error_Nmm` | N, N, N·mm | Solver verification diagnostics. |
+| `force_balance_N`, `intact_force_balance_N`, `intact_work_error_Nmm` | N, N, N mm | Solver verification diagnostics. |
 | `family` | category | Design family from the manifest, added in Parquet. |
 | `sensitive_endpoints_2_to_0p4mm` | string | Flagged endpoints from the frozen mesh comparison. Added in Parquet. |
 | `patient_shielding_winner_changed_2_to_0p4mm` | boolean | Whether the minimum-shielding design changed for this patient in the mesh comparison. Added in Parquet. |

@@ -15,7 +15,7 @@ configs:
         path: data/test.parquet
 ---
 
-# HIPPO Hip Implant Finite Element Benchmark
+# HIPPO generative design training tables
 
 This package provides **1,124 scenario rows for 281 stem designs across 93 CT-derived femur cases**. The labels describe simulated shielding, stem stress and bone–implant interface motion at 0.4 mm. Each stem design has four prescribed conditions, combining two loading directions with two interface stiffnesses.
 
@@ -27,7 +27,7 @@ This package provides **1,124 scenario rows for 281 stem designs across 93 CT-de
 
 The patient splits and numerical labels come from the frozen HIPPO v0.1.0 release. The Parquet export adds design family and two mesh sensitivity fields. Read [the column roles](task_columns.json) before selecting features. All designs for a patient share the same split. Model targets should vary and features should be available at prediction time.
 
-The public data supports tabular simulation benchmarking. It excludes images, meshes, dense fields, measured stem outcomes, and clinical labels. The upstream cohort covers women over 55. The reported outcomes apply to the prescribed mesh, load and interface conditions. Mesh sensitivity and the ongoing strict CUDA reruns are documented separately.
+Use these splits to train and evaluate a mechanical scorer for candidate designs. See the [training guide](../docs/ml-guide.md) for how to connect a scorer to a generative model. The public data supports tabular simulation benchmarking. It excludes images, meshes, dense fields, measured stem outcomes, and clinical labels. The upstream cohort covers women over 55. The reported outcomes apply to the prescribed mesh, load and interface conditions. Mesh sensitivity and the ongoing strict CUDA reruns are documented separately.
 
 From the GitHub repository root, use:
 
@@ -43,4 +43,4 @@ hippo = load_dataset(
 )
 ~~~
 
-Credit the frozen HIPPO v0.1.0 release and HFValid v3 by Aldieri, La Mattina, Szyszko, Baruffaldi, and Viceconti (2025), University of Bologna. The upstream HFValid imaging and masks use CC BY 4.0. [HIPPO release](https://github.com/KhanutBJ/hippo-fe-dataset/releases/tag/v0.1.0) · [HFValid v3](https://amsacta.unibo.it/id/eprint/8431/) · [HIPPO validation](https://github.com/KhanutBJ/hippo-fe-dataset/tree/main/validation)
+Credit the frozen HIPPO v0.1.0 release and HFValid v3 by Aldieri, La Mattina, Szyszko, Baruffaldi, and Viceconti (2025), University of Bologna. The upstream HFValid imaging and masks use CC BY 4.0. [HIPPO release](https://github.com/KhanutBJ/hippo-fe-dataset/releases/tag/v0.1.0) | [HFValid v3](https://amsacta.unibo.it/id/eprint/8431/) | [HIPPO validation](https://github.com/KhanutBJ/hippo-fe-dataset/tree/main/validation)

@@ -79,5 +79,5 @@ fixed gives the same response under both process labels. This is a check of
 the fixed-material assumption. A quantitative coupon FE comparison still
 needs interoperable CAD or meshes, the mapping to measured traces, and a
 common elastic fit window. The frozen HIPPO model has no yield prediction.
-[Process sensitivity check](Ghafoor_process_assumption_check.json) ·
+[Process sensitivity check](Ghafoor_process_assumption_check.json) |
 [Source study](https://www.sciencedirect.com/science/article/pii/S0924013626003122)
