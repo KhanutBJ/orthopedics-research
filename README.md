@@ -1,4 +1,4 @@
-# HIPPO
+# HIPPO Generative Model Plan
 
 HIPPO is a research dataset for training and evaluating models that propose porous titanium hip stems. It pairs stem designs with simulated mechanical outcomes so a model can learn to score candidates before further finite element testing.
 
@@ -33,12 +33,17 @@ hippo = load_dataset(
 print(hippo["train"][0])
 ~~~
 
-## Generative design workflow
+## Proposed model plan
 
-Train a mechanical scorer on design features and simulation targets such as shielding. Use the scorer to rank proposed designs under matched conditions. Verify shortlisted designs with an independent finite element solve. Keep all designs from each patient in the same split.
+1. **Encode anatomy and design.** Use CT crops and stem geometry from the full research archive to learn representations of bone and porous structures.
+2. **Predict mechanics.** Train a scorer on simulated shielding, stem stress and interface motion. The public tables provide a starting point for this step.
+3. **Generate candidates.** Condition a shape decoder on the anatomy and desired mechanical properties. Propose several stem designs for each case.
+4. **Evaluate candidates.** Rank designs under matched loads and interface conditions. Check shortlisted designs with independent finite element simulations.
 
-The public tables support scoring and ranking. Training a model to generate 3D shapes from CT requires the corresponding geometry and CT files from the full research archive. The outcomes are simulated and have no matched clinical labels.
+Keep all designs from each patient in the same split. Evaluate on held out patients and report shielding, stress and motion separately. The model plan remains proposed. Training has not started.
+
+The public tables support scoring and ranking. CT conditioned shape generation requires the corresponding CT and geometry files from the full research archive. The outcomes are simulated and have no matched clinical labels.
 
 ## Other research
 
-[Pelvic Bone Completion: Shape and Density from CT](PELVIC_README.md) contains the separate pelvic completion project, code and evaluation results.
+The previous pelvic completion project is documented in the [archive](archive/pelvic-completion/README.md).

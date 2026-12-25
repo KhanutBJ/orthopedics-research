@@ -1,14 +1,18 @@
+# Archived project
+
+This page preserves the previous pelvic completion project description and results.
+
 # Orthopedics Research
 
 | Project | What you will find |
 | --- | --- |
-| [HIPPO finite element dataset](datasets/hippo/README.md) | 281 femoral stem designs and 1,124 simulated outcomes, with Hugging Face Parquet splits, a data dictionary, and validation evidence. |
-| [Pelvic Bone Completion](PELVIC_README.md) | CT inpainting code, notebook, and evaluation results. |
+| [HIPPO finite element dataset](../../datasets/hippo/README.md) | 281 femoral stem designs and 1,124 simulated outcomes, with Hugging Face Parquet splits, a data dictionary, and validation evidence. |
+| [Pelvic Bone Completion](../../PELVIC_README.md) | CT inpainting code, notebook, and evaluation results. |
 
 ## Pelvic Bone Completion: Shape and Density from CT
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KhanutBJ/orthopedics-research/blob/main/notebooks/pelvis_inpaint.ipynb)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
 
 A 3D U-Net that looks at a pelvic CT with missing bone and predicts **what the missing bone looked like**:
 its **shape** (a bone probability map) and its **density** (Hounsfield units, HU). The shape defines the
@@ -18,7 +22,7 @@ The model is trained **self-supervised**: ellipsoid defects are cut out of healt
 learns to restore the original bone. No manual labels are needed beyond the public bone segmentations.
 
 <p align="center">
-  <img src="figures/unet_architecture.png" width="100%" alt="3D U-Net architecture">
+  <img src="../../figures/unet_architecture.png" width="100%" alt="3D U-Net architecture">
 </p>
 
 ### Results
@@ -42,10 +46,10 @@ The model is clearly better on overlap, density and seam, and **clearly worse on
 bone away from the true hole, which inflates the surface distance. That is a known weakness, not hidden.
 
 <p align="center">
-  <img src="figures/results_bars.png" width="100%" alt="Results bar chart">
+  <img src="../../figures/results_bars.png" width="100%" alt="Results bar chart">
 </p>
 <p align="center">
-  <img src="figures/qualitative_results.png" width="75%" alt="Qualitative results: truth, prediction, HU error">
+  <img src="../../figures/qualitative_results.png" width="75%" alt="Qualitative results: truth, prediction, HU error">
 </p>
 
 ### How it works
@@ -60,7 +64,7 @@ bone away from the true hole, which inflates the surface distance. That is a kno
 | **Defects** | 1 to 3 random ellipsoids (10 to 32 mm radius), 70 % centred near the acetabulum, bone inside replaced by soft tissue. |
 
 <p align="center">
-  <img src="figures/synthetic_defects.png" width="85%" alt="Synthetic defect size and example">
+  <img src="../../figures/synthetic_defects.png" width="85%" alt="Synthetic defect size and example">
 </p>
 
 ### Data
@@ -75,7 +79,7 @@ Wasserthal et al., *TotalSegmentator: Robust Segmentation of 104 Anatomic Struct
 Radiology: Artificial Intelligence, 2023.
 
 <p align="center">
-  <img src="figures/dataset_distributions.png" width="90%" alt="Dataset distributions">
+  <img src="../../figures/dataset_distributions.png" width="90%" alt="Dataset distributions">
 </p>
 
 ### Repository layout
@@ -142,4 +146,4 @@ bash tests/smoke_test.sh      # fake data -> prepare -> 1 epoch -> shape model -
 
 ### License
 
-The pelvic bone completion code is released under the [MIT License](LICENSE). TotalSegmentator and HIPPO have their own source attribution. See the [HIPPO dataset card](datasets/hippo/docs/dataset-card.md) for its data sources.
+The pelvic bone completion code is released under the [MIT License](../../LICENSE). TotalSegmentator and HIPPO have their own source attribution. See the [HIPPO dataset card](../../datasets/hippo/docs/dataset-card.md) for its data sources.
