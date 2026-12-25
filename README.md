@@ -12,7 +12,7 @@ HIPPO is a research dataset for comparing how simulated femoral stem designs cha
 | Can a tabular model estimate a simulation result on a held-out anatomy? | Use the fixed patient splits. Start with inputs known before solving and predict one outcome, such as `shielding_pct`. |
 | How stable are the conclusions? | Use the [mesh and numerical checks](validation/README.md) to flag sensitive comparisons. Report shielding, stress and interface motion separately. |
 
-The public benchmark provides summary tables. Image, geometry field and patient outcome tasks require additional data. Clinical prediction and implant selection require matched clinical or experimental evidence.
+This repository is the **0.4 mm summary benchmark** from a larger HIPPO research archive. The full archive contains 101 CT-derived proximal femur volumes, aligned masks, candidate geometry and 2.0 mm simulation fields. The files in this repository support tabular prediction and within-case design comparison. Image-to-geometry and geometry-to-field tasks require the corresponding research archive files. Clinical prediction and implant selection require matched clinical or experimental evidence. [Dataset coverage](docs/dataset-card.md#research-archive-and-public-benchmark)
 
 ## Quickstart
 
