@@ -84,49 +84,67 @@ print(hippo["train"][0])
 
 The [dataset directory](datasets/hippo/README.md) contains the frozen CSVs, Parquet splits, provenance and validation reports.
 
-## Proposed generative model
+## Machine learning tasks
 
-### Encode anatomy and geometry
+The first experiment can use the public tables to learn a mechanical scorer. The longer term goal is a model that proposes a new 3D stem for a given anatomy and predicts how it will behave.
 
-A pretrained CT encoder such as CT-FM could extract spatial features from the femur crop. A trainable adapter would align those features with the design representation. A conditional variational autoencoder could encode a stem mask into a spatial latent code and reconstruct it using a signed distance decoder.
+![Three ML tasks showing inputs, outputs, checks and data requirements](docs/hippo-figures/ml-tasks.png)
 
-The signed distance field describes the surface of the stem and its pores. Its zero surface can be converted to a mesh for independent inspection. This requires geometry files from the full archive.
+*The first two tasks use the public summary tables. Learning to generate shapes requires the CT and geometry files in the full archive.*
 
-### Learn mechanical guidance
+### Task 1: Predict mechanical outcomes
 
-A proposed graph model would connect local anatomy and design features. Its prediction heads could estimate regional unloading and screen stress and motion. Training against FE fields would encourage the design code to retain information relevant to mechanics.
+**Input.** Start with `family`, `stem_voxel_count`, `load` and `interface` when these values are available for a proposed design.
 
-![Proposed HIPPO architecture](docs/hippo-figures/architecture.jpg)
+**Target.** Predict `shielding_pct`. Train separate targets for stem stress and interface motion as the next experiment. The regional fields `distal_pp`, `middle_pp` and `proximal_pp` describe where shielding occurs.
 
-*Architecture from the draft. The CT encoder, design encoder, graph scorer and decoder are proposed components.*
+**Evaluation.** Compare mean absolute error with a training-set median baseline. Report error by patient, family and loading condition. Fit preprocessing on training patients and select settings using validation patients.
 
-A simple first experiment can train a tabular scorer on the public data. Use features available before solving and predict `shielding_pct`. Compare against a training set median and evaluate on held out patients. Add separate stress and motion targets once the baseline is established.
+The public features describe broad design properties. They may give identical inputs for two different shapes. Predicting differences between such shapes requires additional geometry features.
 
-### Train and sample candidates
+### Task 2: Rank designs for one anatomy
 
-The draft proposes warming up the geometry decoder with signed distance reconstruction, then jointly training geometry and mechanical prediction. Its starting settings include an 8 by 8 by 8 latent grid with 32 channels, AdamW at 0.0003, up to 50 geometry epochs and up to 100 joint epochs, with three seeds. These settings remain untested.
+**Input.** Group designs from the same patient and compare them under the same load and interface condition. Use the predicted outcomes from Task 1.
 
-The joint objective would combine geometry reconstruction, latent regularization, dense FE prediction and mechanical constraint errors. A regional activity loss could use Huber error between predicted and simulated unloading.
+**Target.** Rank candidates by shielding while applying predefined stress and motion limits. A ranking label can be derived from the FE outcomes for the matched designs.
 
-At inference, encode known designs or sample nearby latent codes. Score small variations, reject candidates predicted to exceed fatigue or motion limits, and decode a diverse shortlist. Recheck finalists with FE. Set prediction margins using validation patients.
+**Evaluation.** Measure rank agreement and the fraction of cases where the best feasible design appears in the top three. Report regret as the gap between the selected design and the best feasible reference. Record cases with no feasible candidate.
 
-![Proposed candidate selection workflow](docs/hippo-figures/candidate-selection.jpg)
+Compare against a fixed library of solid, graded gyroid and graded diamond controls. Use the same conditions and screening limits for every method.
 
-*The draft illustrates scoring latent candidates before decoding the selected shapes.*
+### Task 3: Generate a stem from anatomy
+
+**Input.** Use the CT crop, bone mask and fitted stem envelope. During training, pair these with the stem geometry and its simulated mechanical fields from the full archive.
+
+**Target.** Reconstruct the stem shape and predict regional or dense mechanical outcomes. A conditional variational autoencoder could learn a spatial shape code. A signed distance decoder could turn that code into a surface for mesh export.
+
+**Evaluation.** Check reconstruction quality, geometry validity and mechanical prediction on held out patients. For generated candidates, run independent FE simulations and report the verified tradeoff between shielding, stress and motion.
+
+The public tables alone cannot train the shape decoder. A geometry hash identifies a design and cannot reconstruct its surface.
+
+## Proposed model workflow
+
+![Training and candidate review steps for the proposed HIPPO model](docs/hippo-figures/model-workflow.png)
+
+*The top row uses known designs and simulated labels for training. The bottom row shows how a trained model could propose and screen candidates for a new CT.*
+
+A pretrained CT encoder such as CT-FM could extract spatial features from the femur crop. A trainable adapter would connect these features to the design representation. A graph model could combine local anatomy, design features and loading inputs to predict regional unloading and mechanical screens.
+
+The draft proposes warming up the shape decoder with signed distance reconstruction, then training geometry and mechanical prediction jointly. Its starting settings include an 8 by 8 by 8 latent grid with 32 channels, AdamW at 0.0003, up to 50 geometry epochs and up to 100 joint epochs, with three seeds. These settings remain untested.
+
+The joint objective could combine shape reconstruction, latent regularization, dense FE prediction and stress or motion errors. A regional Huber loss could compare predicted and simulated unloading.
+
+At inference, sample variations of the shape code, score them and screen candidates against the mechanical limits. Decode a diverse shortlist and verify it with independent FE. Estimate prediction margins using validation patients.
 
 ## Evaluation plan
 
-Keep every design and scenario from a patient in the same split. Tune using validation patients and reserve test patients for the final comparison. A separate recipe holdout can test transfer to unseen design combinations.
+Keep every design and scenario from one patient in the same split. Reserve test patients for the final comparison. A separate recipe holdout can test transfer to unseen design combinations.
 
-Compare against solid stems, graded gyroid and diamond, direct ranking of a fixed library, and procedural freeform designs. Model comparisons can include an unguided VAE, a property guided VAE, a latent search method and a graph surrogate. The draft also identifies pVAE-CNN, PC-VAE with PPO, MeshGraphNets and robust Voronoi optimization as methods to investigate.
+Compare the proposed model against direct ranking of a fixed library and procedural freeform designs. Model comparisons can include an unguided VAE, a property guided VAE, latent search and a graph surrogate. The draft also identifies pVAE-CNN, PC-VAE with PPO, MeshGraphNets and robust Voronoi optimization as methods to investigate.
 
-Match anatomy, loading, interface assumptions, candidate budgets and independent FE verification across methods. Published results from different tasks cannot establish a head to head advantage.
+Match anatomy, loading, interface assumptions, candidate budgets and FE verification across methods. Report prediction error by endpoint and patient. For generated designs, report verified hit at three, feasible coverage, regret, geometry diversity, runtime and FE calls. Report predicted and independently verified outcomes separately.
 
-Report prediction error by endpoint and patient. For design selection, report FE verified hit at three, feasible coverage, regret, design diversity, runtime and FE calls. Keep predicted and independently verified outcomes separate. A discovery claim requires a new geometry to improve the verified tradeoff against strong controls on held out anatomy.
-
-![Proposed evaluation measures](docs/hippo-figures/evaluation.jpg)
-
-*The draft groups evaluation into verified design success, prediction accuracy and computational cost.*
+A discovery claim requires a new geometry to improve the verified tradeoff against strong controls on held out anatomy.
 
 ## Evidence and limitations
 
